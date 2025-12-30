@@ -1,0 +1,74 @@
+<!-- 5.
+
+index
+
+Display HTML table with...
+
+- all stocks owned
+- number of shares of each stock
+- current price of each stock
+- total value of each holding
+
+- Display the user's current cash balance
+- Display total value of stocks and cash together
+
+
+
+Looping in Template
+
+Python
+return render_template("hello.html",
+    contacts=[{"name": "Brian", "house": "Winthrop"},
+              {"name": "David", "house": "Mather"}])
+
+Jinja Template
+{% for contact in contacts %}
+    <p>{{ contact.name }} lives in {{ contact.house }}</p>
+{% endfor %}
+
+-->
+
+<!--  from login.html -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+    <h2>Portfolio</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="thead-light">
+            <tr>
+                <th>Symbol</th>
+                <th>Name</th>
+                <th>Shares</th>
+                <th>Price</th>
+                <th>Total Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stock in stocks %}
+                <tr>
+                    <td>{{ stock.symbol }}</td>
+                    <td>{{ stock.name }}</td>
+                    <td>{{ stock.total_shares }}</td>
+                    <td>{{ stock.price | usd }}</td>
+                    <td>{{ stock.value | usd }}</td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="4" align="right">Cash</td>
+                <td>{{ cash }}</td>
+            </tr>
+            <tr>
+                <td colspan="4" align="right">Total Value</td>
+                <td>{{ total_value }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+{% endblock %}
+

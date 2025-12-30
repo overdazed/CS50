@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+    <!-- <ul>
+        {% for name in registrants %}
+            <li>{{ name }}</li>
+        {% endfor %}
+    </ul> -->
+
+    <h1>Registrants</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Sport</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- iterate through a dictionary -->
+            <!-- for name in registrants -->
+            {% for registrant in registrants %}
+                <tr>
+                    <td>{{ registrant.name }}</td>
+                    <td>{{ registrant.sport }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
+
+<!-- SELECT * FROM registrants; -->
+<!-- Data is now forever stored -->

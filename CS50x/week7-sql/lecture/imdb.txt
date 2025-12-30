@@ -1,0 +1,177 @@
++-----------+               +-------------+
+|   shows   |               |   ratings   |
++-----------+               +-------------+
+| id        |               | show_id     |
+| title     |<--------------| rating      |
+| year      |               | votes       |
+| episodes  |               +-------------+
++-----------+
+
+one-to-one relationship
+
+sqlite3 shows.db
+
+SELECT * FROM shows;
+
+# count TV-Shows
+SELECT COUNT(*) FROM shows;
+
+# see first 10
+SELECT * FROM shows LIMIT 10;
+
+# ratings
+SELECT * FROM ratings LIMIT 10;
+
+# look at design
+.schema shows
+
+
+PRIMARY KEY - unique identifier for tables rows
+
+FOREIGN KEY - imposes the relationship, appearance from a Key in another table
+
+
+--- DATATYPES ---
+
+BLOB - Binary Large Objects
+INTEGER
+NUMERIC - everything with numbers, dates etc.
+REAL
+TEXT
+
+NOT NULL - cannot be NULL
+UNIQUE
+
+# look at the most popular TV Shows over the years, rating should be over 6.0, show first 10 shows
+# 10 shows that seem to be good, not top 10
+SELECT * FROM ratings WHERE rating >= 6.0 LIMIT 10;
+
+# select just show id from ratings
+SELECT show_id FROM ratings WHERE rating >= 6.0 LIMIT 10;
+
+# nested query
+# show the titles
+SELECT * FROM shows WHERE id IN (SELECT show_id FROM ratings WHERE rating >= 6.0) LIMIT 10;
+
+# show just titles
+SELECT title FROM shows WHERE id IN (SELECT show_id FROM ratings WHERE rating >= 6.0) LIMIT 10;
+
+SELECT title FROM shows WHERE id IN [HIT ENTER]
+...> (SELECT show_id FROM ratings WHERE rating >= 6.0) [HIT ENTER]
+...> LIMIT 10;
+
+
+--- JOIN ---
+
+# join them on shows tables id column equaling the ratings table show_id
+SELECT * FROM shows JOIN ratings ON shows.id = ratings.show_id WHERE rating >= 6.0 LIMIT 10;
+
+# just want the title and rating
+SELECT tietle, rating FROM shows JOIN ratings ON shows.id = ratings.show_id WHERE rating >= 6.0 LIMIT 10;
+
+
+###### GENRE ######
++-----------+               +-------------+
+|   shows   |               |   genres    |
++-----------+               +-------------+
+| id        |               | show_id     |
+| title     |<--------------| genre       |
+| year      |               +-------------+
+| episodes  |
++-----------+
+
+one-to-many relationships
+
+SELECT * FROM genres LIMIT 10;
+
+#
+SELECT * FROM shows WHERE id = 63881;
+
+.schema genres
+
+SELECT genre FROM genres WHERE show_id = 63881;
+
+
+# select the genres for the show
+SELECT id FROM shows WHERE title = 'Catweazle';
+
+# select genre column from the genres table where the show_id equal
+# searches by the name of the show
+SELECT genre FROM genres WHERE show_id = (SELECT id FROM shows WHERE title = 'Catweazle');
+
+
+# line up all of these common values
+
+#  select everything from shows table by joining it with the genres trable
+# join it on the shows.id column and genres.show_id column, just one tv show
+SELECT * FROM shows JOIN genres ON shows.id = genres.show_id WHERE id = 63881;
+
+# show just title and genre
+SELECT title, genre FROM shows JOIN genres ON shows.id = genres.show_id WHERE id = 63881;
+
+# if you don't need the name of the show
+SELECT genre FROM shows JOIN genres ON shows.id = genres.show_id WHERE id = 63881;
+
+
+###### many-to-many ######
+
+SELECT * FROM shows WHERE title = 'The Office';
+
+SELECT * FROM shows WHERE title = 'The Office' AND year = 2005;
+
+
+# who starred in 'The Office'?
+
+# 1. select id only from shows table where title = 'The Office' AND year  = 2005
+SELECT id FROM shows WHERE title = 'The Office' AND year = 2005;
+
+# 2. Get everything I know about that show as it relates to people
+# nested
+SELECT person_id FROM stars WHERE show_id = (
+...> SELECT id FROM shows WHERE title = 'The Office' AND year = 2005);
+
+# 3. we want the people names for the people_ids
+SELECT name FROM people WHERE id IN
+...> (SELECT person_id FROM stars WHERE show_id =
+...> (SELECT id FROM shows WHERE title = 'The Office' AND year = 2005));
+
+
+# Search for all TV Shows where Steve Carell was in
+SELECT title FROM shows WHERE id IN
+...> (SELECT show_id FROM stars WHERE person_id =
+...> (SELECT id FROM people WHERE name = 'Steve Carell'));
+
+# Join all three tables
+SELECT title FROM shows
+...> JOIN stars ON shows.id = stars.show_id
+...> JOIN people ON stars.person_id = people.id
+...> WHERE name = 'Steve Carell';
+
+
+# another way to search for Steve Carells TV Shows as follows
+SELECT title FROM shows, stars, people
+...> WHERE shows.id = stars.show_id
+...> AND people.id = stars.person_id
+...> AND name = 'Steve Carell';
+
+
+
+#### writers table ####
+
+.timer ON
+
+SELECT * FROM shows WHERE title = 'The Office';
+
+#### indexes #### B-trees
+
+CREATE INDEX name ON table (column, ...);
+CREATE INDEX title_index ON shows(title);
+
+CREATE INDEX name_index ON people(name);
+CREATE INDEX person_index ON stars(person_id);
+
+SELECT title FROM shows WHERE id IN
+   ...> (SELECT show_id FROM stars WHERE person_id =
+   ...> (SELECT id FROM people WHERE name = 'Steve Carell'));
+
+faster just by building up these indexed in memory

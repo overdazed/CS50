@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+<!-- Demonstrates onsubmit -->
+
+<html lang="en">
+    <head>
+        <title>hello</title>
+    </head>
+    <body>
+        <!-- Don't submit to the server, greet the user by calling function called greet(), then return false -->
+        <form onsubmit="greet(); return false;">
+            <input autocomplete="off" autofocus id="name" placeholder="Name" type="text">
+            <input type="submit">
+        </form>
+        <script>
+            // pass in an argument
+            function greet(event)
+            {
+                // let name = document.querySelector('#name').value;
+                // alert('hello, ' + name);
+                alert('hello, ' + document.querySelector('#name').value);
+                // that argment that gets automatically passed in for you whenever that event get's triggered
+                // allows you to call
+                event.preventDefault();
+            }
+            // you can use js to query the dom for specific elements and
+            // then listen to events that might happen with those elements
+            let form = document.querySelector('form');
+            // allows after the page is created to start listening for some special event on that element
+            // ('type you want to listen for', action that gets called)
+            form.addEventListener('submit', greet);
+
+        </script>
+    </body>
+</html>

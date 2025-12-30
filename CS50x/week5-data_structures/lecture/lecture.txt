@@ -1,0 +1,86 @@
+https://cs50.harvard.edu/x/2024/notes/5/
+
+There are different types of data structures
+- distinction between abstractions, like high-level descriptions of these structures and
+- the lower-level implementation details
+
+1. abstract data types
+like a data structure. But it offers certain properties, certain characteristics.
+And it's actually up to the programmer how to implement the underlying implementation details.
+
+- abstract data type that's common in computing known as a queue
+
+FIFO
+first in, first out
+
+structures like these actually offer specific operations that make sense.
+And in the context of queues, we generally describe these operations as enqueueing and dequeueing.
+
+const int CAPACITY = 50;
+
+typedef struct
+{
+    person people[CAPACITY];
+    int size;
+} queue;
+
+
+STACKS
+LIFO - last in, first out
+e.g. gmail
+Inbox is a stack, new mail ends up on the top
+
+enqueing - push
+dequeing - pop
+
+typedef struct
+{
+    person people[CAPACITY]; // you need an array of people
+    int size;
+} stack;
+
+
+Arrays
+What's the key characteristic or definition of an array with respect to your computer's memory and storing things in it?
+- It stores the data contiguously, back to back to back
+
+1_list.c
+2_list.c
+
+
+
+Data Structures
+
+If you treat your computers memory as a canvas, that we can start to design data structures more generally.
+
+We can use memory more cleverly.
+The syntax we need to do that:
+struct - allows us to represent structs already
+
+. - Dot-Operator, whenever you have a struct, you can go inside of it using the Dot-Operator (person.name(), person.number())
+* - Declaring a pointer, dereferencing a pointer (to go there)
+(. + * = ->)
+
+
+define node
+
+typedef struct
+{
+    int number;
+    // pointer to another node
+    node *next;
+} node;
+
+typedef struct node
+{
+    int number;
+    // pointer to another node
+    // node *next;
+    struct node *next;
+} node;
+
+Begin to create a list of size zero, there is nothing there
+node *list = NULL;
+
+allocate space for a node
+node *n = malloc(sizeof(node));

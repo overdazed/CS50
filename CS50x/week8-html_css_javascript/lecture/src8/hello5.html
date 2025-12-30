@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<!-- Demonstrates keyup and template literals -->
+
+<html lang="en">
+    <head>
+        <script>
+            // listening for the DOM content to be loaded
+            document.addEventListener('DOMContentLoaded', function() {
+                // find the textbox
+                let input = document.querySelector('input');
+                // updating when you lift of the keys, call function whenever the key goes up
+                input.addEventListener('keyup', function(event) {
+                    let name = document.querySelector('p');
+                    // if the textbox has something typed in
+                    if (input.value) {
+                        // interpolate a value of some variable, also with dollersign!
+                        name.innerHTML = `hello, ${input.value}`;
+                    }
+                    else {
+                        name.innerHTML = 'hello, whoever you are';
+                    }
+                });
+            });
+
+        </script>
+        <title>hello</title>
+    </head>
+    <body>
+        <form>
+            <input autocomplete="off" autofocus placeholder="Name" type="text">
+        </form>
+        <!-- default element to fill with content -->
+        <p></p>
+    </body>
+</html>

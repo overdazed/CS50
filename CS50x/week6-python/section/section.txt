@@ -1,0 +1,140 @@
+Agenda:
+
+- Syntax
+
+// In c
+char *phrase = get_string("...");
+
+// In python
+phrase = input("...")
+
+
+If statements
+
+// In c
+if (strcmp(phrase, "hello") == 0)
+{
+    printf("Hi, %s!\n", name);
+}
+
+// In python
+if phrase == "hello":
+    print(f"Hi, {name}!")
+
+// In python
+// different data types in one list
+my_list = ["Testing", 1, 2.3]
+
+// adding to list in python
+my_list.append(3)
+
+// python methods
+.append()
+.insert()
+.pop()
+.reverse()
+.sort()
+...
+
+// strings are a list of characters
+phrase = "You're off to Great Places"
+
+// operations
+phrase.lower()
+phrase = "you're off to great places"
+
+phrase.capitalize()
+phrase = "You're off to great places"
+
+.lower()
+.capitalize()
+.isspace()
+.split()
+.strip()
+.upper()
+...
+
+
+
+- For Loops
+
+// In c
+for (int i = 0; i < 3; i++)
+{
+    printf(i)
+}
+
+// In python
+for i int [0, 1, 2]:
+    print(i)
+
+// better
+(Start incl., End excl., Step)
+for i int range(0, 3, 1):
+    print(i)
+
+// even better, 0 and 1 Step is default
+for i int range(3):
+    print(i)
+
+// iterate through lists
+// strings are lists of characters
+for i in range(len(phrase)):
+    print(phrase[i])
+
+// better
+for char in phrase:
+    print(char)
+
+
+String Predictions
+Download and open str_prediction.py in cs50.dev.
+
+
+
+- Dictionaries
+
+song = {"name": "Perfect", "tempo": 95.05}
+           ^        ^         ^       ^
+           |        |         |       |
+          Key     Value      Key     Value
+
+
+        song
+----------------------
+"name"   | "Perfect"
+"tempo"  |  95.05
+
+// add something
+song["album"] = "Divide"
+
+        song
+----------------------
+"name"   | "Perfect"
+"tempo"  |  95.05
+"album"  | "Divide"
+
+
+// store more songs
+
+songs = [
+    {"name": "Perfect", "tempo": 95.05},
+    {"name": "Eastside", "tempo": 84.05},
+    {"name": "Wolves", "tempo": 120},
+    {"name": "Him & I", "tempo": 142.4}
+]
+
+songs[3]["name"]
+
+
+
+- File i/o
+
+with open(FILENAME) as file:
+    file_reader = csv.DictReader(file)
+    for row in file_reader:
+
+
+Crafting Playlists
+
+playlist.py and 2018_top.csv

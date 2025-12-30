@@ -1,0 +1,102 @@
+Dynamic Memory Allocation
+
+- We can use pointers to get access to a block of *dynamically-allocated memory* at runtime.
+
+- Dynamically allocated memory comes from a pool of memory known as the *heap*.
+
+- Prior to this point, all memory we've been working with has
+  been coming from a pool of memory known as the *stack*.
+
+-------------------------------------
+|               text                |
+-------------------------------------
+|          initialized data         |
+-------------------------------------
+|        uninitialized data         |
+-------------------------------------
+|               heap                |       These aren't seperate pools of memory,
+|                |                  |       it's one shared pool of memory.
+|                |                  |       We start at the bottom and start filling up
+|                v                  |       from the bottom with the stack and start filling up
+|                                   |       from the top down with the heap.
+|                                   |       It's the same pool, it's just different spots,
+|                ^                  |       different locations in memory that are being allocated.
+|                |                  |       You can run out of memory by either having the heap go
+|                |                  |       all the way tho the bottom or have the stack go all
+|              stack                |       the way to the top or having the heap and the stack
+-------------------------------------       meet up against each other.
+|       environment variables       |
+-------------------------------------
+
+
+How do we get dynamically allocated memory in the first place?
+How does our program get memory as it's running?
+
+- We get this dynamically-allocated memory by making a call
+  to the C standard library function malloc(), passing as it's
+  parameter the number of bytes requested.
+
+- After obtaining memory for you (if it can), malloc() will
+  return a pointer to that memory.
+
+// malloc() = memory allocator
+- What if malloc() can't give you memory? It'll hand you back
+  NULL.
+
+
+// statically obtain an integer
+int x;
+
+// dynamically obtain an integer
+// int *px = malloc(4);
+int *px = malloc(sizeof(int));
+
+// get an integer from the user
+int x = GetInt();
+
+// array of floats on the stack
+float stack_array[x];
+
+// array of floats on the heap
+float* heap_array = malloc(x * sizeof(float));
+
+
+- Here's the trouble: Dynamically-allocated memory is not
+  automatically returned to the system for later use when the
+  function in which it's created finished execution.
+
+- Failing to return memory back to the system when you're
+  finished with it results in a memory leak which can
+  compromise your system's performance.
+
+- When you finish working with dynamically-allocated memory,
+  you must free() it.
+
+
+When we are in the middle of our program we want to malloc 50 characters.
+char* word = malloc(50 * sizeof(char));
+
+// do stuff with word
+
+// now we're done working with that block
+free(word);
+
+
+Three golden rules:
+1. Every block of memory that you malloc() must subsequently be free()d.
+
+2. Only memory that you malloc() should be free()d.
+
+3. Do not free() a block of memory more than once.
+
+
+int m;
+int* a; // holds pointers
+int* b = malloc(sizeof(int));
+a = &m; // a gets m's address
+a = b; // a doesn't point to b, a and b are pointing to the same address (malloced memory)
+m = 10;
+*b = m + 2;
+
+free(b); // don't need the 12, don't need the memory anymore
+*a = 11; // Segmentation fault, because b was free()d

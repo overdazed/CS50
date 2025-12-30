@@ -1,0 +1,30 @@
+<!-- 6. -->
+  <!-- pasted from quote, because it is similar -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell
+{% endblock %}
+
+{% block main %}
+    <h2 class="text-center mb-3">Sell</h2>
+    <!-- create a new form -->
+    <!-- allows the user to enter the symbol of the stock that they are trying to find the price for -->
+    <form action="/sell" method="post" class="w-25 mx-auto">
+        <!-- <div class="form-group mb-3 d-flex justify-content-center"> -->
+            <!-- <label for = "symbol">Symbol</label> -->
+            <select id="symbol" name="symbol" class="form-control mb-4 text-center">
+                <option value="">Select a stock</option>
+                <!-- list al lshares the user has -->
+                {% for stock in stocks %}
+                <option value={{ stock.symbol }}>{{ stock.name }} ({{ stock.symbol }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <!-- <div class="form-group mb-3 d-flex justify-content-center"> -->
+            <input id="shares" name="shares" placeholder="Number of shares" type="number"  class="form-control mb-4 text-center">
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Sell</button>
+    </form>
+{% endblock %}

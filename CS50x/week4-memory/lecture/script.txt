@@ -1,0 +1,85 @@
+/// RGB
+
+Red, green, blue
+
+FF0000 = Red
+00FF00 = Green
+0000FF = Blue
+
+hex = base 16
+0 1 2 3 4 5 6 7 8 9 A B C D E F
+
+16 | 1
+F  | F
+
+16*15 = 240
+1 *15 = 15
+-> 255
+
+
+see: 1_addresses.c
+
+& = address of operator, you write &var_name, compiler tells where that variable is
+* = dereference operator, tells you how to get to something
+%p = pointers
+
+int n = 50;
+int *p = &n;
+
+see: 1_addresses.c
+
+*p points to the address where the variable is
+
+eg.
+*p -> 0x123 = 50
+
+
+string is not a keyword
+
+
+
+POINTER ARITHMETIC
+// [] are essentially converted into pointer arithmetic
+
+
+_____________________________________________________________________________
+---------------------
+|   machine code    |
+---------------------
+|       globals     |
+---------------------
+|       heap        |
+|         |         |
+|         v         |
+|                   |
+|                   |
+|                   |
+|                   |
+|         ^         |
+|         |         |
+|       stack       |
+---------------------
+
+malloc() uses memory from heap
+functions() uses memory from stack
+
+
+heap overflow
+stack overflow
+
+buffer overflow
+----------------------------------------------------------------
+scanf()
+
+
+__________________________________________________________________
+
+FILE I/O
+
+fopen
+fclose
+fprintf
+fscanf
+fread
+fwrite
+fseek

@@ -1,0 +1,10 @@
+https:// = protocol/scheme
+
+https://www.example.com/ = / is default website
+index.html
+
+
+in terminal:
+flask run
+
+application is now running on 5000

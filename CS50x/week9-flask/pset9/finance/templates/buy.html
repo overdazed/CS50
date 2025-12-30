@@ -1,0 +1,19 @@
+<!-- 4. -->
+  <!-- pasted from quote, because it is similar -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Buy
+{% endblock %}
+
+{% block main %}
+    <h2 class="text-center mb-3">Buy</h2>
+    <!-- create a new form -->
+    <!-- allows the user to enter the symbol of the stock that they are trying to find the price for -->
+    <form action="{{ url_for('buy') }}" method="post" class="w-25 mx-auto">
+        <input type="text" name="symbol" id="symbol" autofocus placeholder="Symbol" class="form-control mb-4 ps-3">
+        <input type="text" name="shares" id="shares" placeholder="Shares" class="form-control mb-4 ps-3">
+        <button type="submit" class="btn btn-primary w-100">Buy</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <title>autocomplete</title>
+    </head>
+
+    <body>
+
+        <input autocomplete="off" autofocus placeholder="Query" type="text">
+
+        <ul></ul>
+
+        <script src="large.js"></script>
+        <script>
+
+            let input = document.querySelector('input');
+            input.addEventListener('keyup', function(event) {
+                // goal: build up a list of words that match whatever the human has typed in
+                let html = '';
+                // if the user has typed something in
+                if (input.value) {
+                    // iterate of the array of words
+                    for (word of WORDS) {
+                        // if the current word we are iterating over starts with (that input)
+                        // If the word we are looking for in the dictionary starts with the same letters that
+                        // the human typed into the textbox, do this
+                        if (word.startsWith(input.value)) {
+                            // concatinate on the html variable html = '', the following html
+                            html += `<li>${word}</li>`;
+                        }
+                    }
+                }
+                document.querySelector('ul').innerHTML = html;
+            });
+
+        </script>
+
+    </body>
+</html>

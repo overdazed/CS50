@@ -1,0 +1,17 @@
+Update a database
+
+In app.py, insert a new entry to the "birthdays" trable of
+"birthdays.db" when the user submits data via POST:
+
+- Use "request.form.get" to get the values from each input element.
+- Use "db.execute" with "?" placeholders to insert those values into the "birthdays" table.
+- Be sure to validate user input. For example, check if a value is
+  "None" before inserting the value into the database.
+
+
+Render birthdays
+
+In app.py and index.html, query for birthdays and display them in a table.
+
+- Use db.execute to query for a list of birthday in the birthdays table.
+- Use Jinja syntax to print out birthdays one by one in a table.

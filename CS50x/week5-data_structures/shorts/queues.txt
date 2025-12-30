@@ -1,0 +1,358 @@
+Queues
+
+- A queue is a special type of structure that can be used to maintain
+data in an organized way.
+
+- This data structure is commonly implemented in one of two ways:
+as an array or as a linked list.
+
+- In either case, the important rule is that when data is added to the
+queue, it is tacked onto the end, and so if an element needs to be
+removed, the element at the front is the only element that can
+legally be removed.
+    - First in, first out(FIFO)
+
+
+- There are only two operations that may legally be performed on a queue.
+
+    - Enqueue: Add a new element to the end of the queue.
+
+    - Dequeue: Remove the oldest element from the front of the queue.
+
+
+- Array-based implementation
+
+    typedef struct _queue
+    {
+        // can hold arbitrary data types
+        // decide what is the maximum number of things that we can put into this queue
+        VALUE array[CAPACITY];
+        // keep track of the front of the queue
+        // So we know which element we want to dequeue
+        int front;
+        // track number of elements in the queue
+        int size;
+    } queue;
+
+    // declare variables
+    queue q;
+
+     ---------------------------------------------------
+     |    |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+front|  x |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+size |  x |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+                              q
+
+    // declare variables
+    queue q;
+    q.front = 0;
+    q.size = 0;
+
+     ---------------------------------------------------
+     |    |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+front|  0 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+size |  0 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+                              q
+
+- Array-based implementation
+    - Enqueue: Add a new element to the end of the queue.
+
+- In the general case, enqueue() needs to:
+    - Accept a pointer to the queue.
+    - Accept data of type VALUE to be added to the queue.
+    - Add that data of the queue at the end of the queue.
+    - Change the size of the queue.
+
+
+void enqueue(queue* q, VALUE data);
+
+    // enqueue number 28
+    enqueue(&q, 28);
+
+     ---------------------------------------------------
+     | 28 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+front|  0 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+size |  1 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+                              q
+
+    // enqueue number 33
+    enqueue(&q, 33);
+
+     ---------------------------------------------------
+     | 28 | 33 |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+front|  0 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+size |  2 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+                              q
+
+    // enqueue number 19
+    enqueue(&q, 19);
+
+     ---------------------------------------------------
+     | 28 | 33 | 19 |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+front|  0 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+size |  3 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+                              q
+
+- Array-based implementation
+    - Dequeue: Remove the most recent from the front of the queue.
+
+- In the general case, dequeue() needs to:
+    - Accept a pointer to the queue.
+    - Change the location of the front to the queue.
+    - Decrease the size of the queue.
+    - Return the value that was removed from the queue.
+
+
+VALUE dequeue(queue* q);
+
+    int x = dequeue(&q);
+
+    x = 28
+
+     ---------------------------------------------------
+     |    | 33 | 19 |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+front|  1 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+size |  2 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+                              q
+
+    int x = dequeue(&q);
+
+    x = 33
+
+     ---------------------------------------------------
+     |    |    | 19 |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+front|  2 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+size |  1 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+                              q
+
+    enqueue(&q, 40);
+
+     ---------------------------------------------------
+     |    |    | 19 | 40 |    |    |    |    |    |    |
+     ---------------------------------------------------
+front|  2 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+size |  2 |    |    |    |    |    |    |    |    |    |
+     ---------------------------------------------------
+                              q
+
+
+- Linked list-based implementation
+
+    typedef struct _queue
+    {
+        VALUE val;
+        struct _queue *prev;
+        struct _queue *next;
+    } queue;
+
+- Just make sure to always maintain pointers to the head and tail
+of the linked list! (probably global)
+
+- To enqueue:
+    - Dynamically allocate a new node;
+    - Set its next pointer to NULL, set its prev pointer to the tail;
+    - Set the tail's next pointer to the new node;
+    - Move the tail pointer to the newly-created node.
+
+     enqueue(tail, 10);
+
+      ------      ------      ------      ------
+head->|    | -----|    | -----|    | -----|    |<-tail
+      ------ |    ------ |    ------ |    ------
+      | 12 |<-  ->| 15 |<-  ->|  9 |<-  ->| 13 |
+      ------    | ------    | ------    | ------
+      |    |----- |    |----- |    |----- |    |
+      ------      ------      ------      ------
+
+      // dynamically allocate space for a new node
+
+      ------
+      |    |<-new
+      ------
+      |    |       // check for NULL
+      ------
+      |    |
+      ------
+
+      // place 10 into that node
+      ------
+      |    |<-new
+      ------
+      | 10 |
+      ------
+      |    |
+      ------
+
+
+     // organize pointers to not break the chain
+
+      ------      ------      ------      ------
+head->|    | -----|    | -----|    | -----|    |<-tail
+      ------ |    ------ |    ------ |    ------
+      | 12 |<-  ->| 15 |<-  ->|  9 |<-  ->| 13 |<----
+      ------    | ------    | ------    | ------    |
+      |    |----- |    |----- |    |----- |    |    |
+      ------      ------      ------      ------    |
+                   ----------------------------------
+                   |
+      ------       |
+ new->|    |--------
+      ------
+      | 10 |
+      ------
+      |    |
+      ------
+
+      // make tail point to 10
+
+      ------      ------      ------      ------
+head->|    | -----|    | -----|    | -----|    |<-tail
+      ------ |    ------ |    ------ |    ------
+      | 12 |<-  ->| 15 |<-  ->|  9 |<-  ->| 13 |<----
+      ------    | ------    | ------    | ------    |
+      |    |----- |    |----- |    |----- |    |    |
+      ------      ------      ------      ------    |
+                   -------------------------|--------
+                   |                        |
+      ------       |                        |
+ new->|    |--------                        |
+      ------                                |
+      | 10 |<--------------------------------
+      ------
+      |    |
+      ------
+
+      // move tail to point to 10
+
+      ------      ------      ------      ------
+head->|    | -----|    | -----|    | -----|    |
+      ------ |    ------ |    ------ |    ------
+      | 12 |<-  ->| 15 |<-  ->|  9 |<-  ->| 13 |<----
+      ------    | ------    | ------    | ------    |
+      |    |----- |    |----- |    |----- |    |    |
+      ------      ------      ------      ------    |
+                   -------------------------|--------
+                   |                        |
+ tail->------       |                       |
+  new->|    |--------                       |
+       ------                               |
+       | 10 |<-------------------------------
+       ------
+       |    |
+       ------
+
+
+- To dequeue:
+    - Traverse the linked list to its second element(if it exists);
+    - Free the head of the list;
+    - Move the head pointer to the (former) second element;
+    - Make that node's prev pointer point to NULL.
+
+    //dequeue(head);
+
+      ------      ------      ------      ------
+head->|    | -----|    | -----|    | -----|    |
+      ------ |    ------ |    ------ |    ------
+      | 12 |<-  ->| 15 |<-  ->|  9 |<-  ->| 13 |<----
+      ------    | ------    | ------    | ------    |
+      |    |----- |    |----- |    |----- |    |    |
+      ------      ------      ------      ------    |
+         ^                                   |      |
+         |          -------------------------|-------
+        trav        |                        |
+ tail->------       |                        |
+       |    |--------                        |
+       ------                                |
+       | 10 |<--------------------------------
+       ------
+       |    |
+       ------
+
+
+// move trav to point to next
+
+      ------      ------      ------      ------
+head->|    | -----|    | -----|    | -----|    |
+      ------ |    ------ |    ------ |    ------
+      | 12 |<-  ->| 15 |<-  ->|  9 |<-  ->| 13 |<----
+      ------    | ------    | ------    | ------    |
+      |    |----- |    |----- |    |----- |    |    |
+      ------      ------      ------      ------    |
+                    ^                        |      |
+                    |                        |      |
+                   trav                      |      |
+                    -------------------------|-------
+                    |                        |
+ tail->------       |                        |
+       |    |--------                        |
+       ------                                |
+       | 10 |<--------------------------------
+       ------
+       |    |
+       ------
+
+// free head
+
+                  ------      ------      ------
+head->            |    | -----|    | -----|    |
+                  ------ |    ------ |    ------
+                  | 15 |<-  ->|  9 |<-  ->| 13 |<----
+                  ------    | ------    | ------    |
+                  |    |----- |    |----- |    |    |
+                  ------      ------      ------    |
+                    ^                        |      |
+                    |                        |      |
+                   trav                      |      |
+                    -------------------------|-------
+                    |                        |
+ tail->------       |                        |
+       |    |--------                        |
+       ------                                |
+       | 10 |<--------------------------------
+       ------
+       |    |
+       ------
+
+// change 15's previous pointer to point to NULL
+
+                  ------      ------      ------
+head------------->|    | -----|    | -----|    |
+                  ------ |    ------ |    ------
+                  | 15 |<-  ->|  9 |<-  ->| 13 |<----
+                  ------    | ------    | ------    |
+                  |    |----- |    |----- |    |    |
+                  ------      ------      ------    |
+                    ^                        |      |
+                    |                        |      |
+                   trav                      |      |
+                    -------------------------|-------
+                    |                        |
+ tail->------       |                        |
+       |    |--------                        |
+       ------                                |
+       | 10 |<--------------------------------
+       ------
+       |    |
+       ------

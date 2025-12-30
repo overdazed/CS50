@@ -1,0 +1,406 @@
+### The Internet ###
+- The internet is a technology that we all use.
+- Using our skills from previous weeks, we can build our own web pages and applications.
+- The ARPANET connected the first points on the internet to one another.
+- Dots between two points could be considered routers.
+
+### Routers ###
+It serves two main purposes:
+identifying the host or network interface and providing the location
+of the device in the network. IP addresses can be either IPv4 (e.g., 192.168.1.1)
+or IPv6 (e.g., 2001:0db8:85a3:0000:0000:8a2e:0370:7334).
+
+
+Packets are structured as follows:
+0                   1                   2                   3
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|Version|  IHL  |Type of Service|          Total Length         |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|         Identification        |Flags|      Fragment Offset    |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|  Time to Live |    Protocol   |         Header Checksum       |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                       Source Address                          |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Destination Address                        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Options                    |    Padding    |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+Packets are standardized. The source and destination are held within each packet.
+
+TCP, or transmission control protocol, helps keep track of the sequence of packets being sent.
+
+Further, TCP is used to distinguish web services from one another. For example, 80 is used to denote HTTP and 443 is
+used to denote HTTPS. These numbers are port numbers.
+
+When information is sent from one location to another, a source IP address, a destination IP address, and a TCP port number are sent.
+
+These protocols are also used to fragment large files into multiple parts or packets. For example, a large photo of a cat
+can be sent in multiple packets. When a packet is lost, TCP/IP can request missing packets again from the origin server.
+TCP will acknowledge when all the data has been transmitted and received.
+
+
+### DNS ###
+
+- It would be very tedious if you needed to remember an IP address to visit a website.
+- DNS, or domain name systems, is a collection of servers on the internet that are used to route website addresses like
+  harvard.edu to a specific IP address.
+- DNS is simply a table or database that links specific, fully qualified domain names to specific IP addresses.
+
+
+Fully Qualified Domain Name | IP Address
+----------------------------+----------------
+                            |
+                            |
+                            |
+                            |
+
+### DHCP ###
+
+- DHCP is a protocol that ascertains the IP address of your device.
+- Further, this protocol defines the default gateway and nameservers your device uses.
+
+
+### HTTPS ###
+
+- HTTP or hypertext transfer protocol is an application-level protocol that developers
+  use to build powerful and useful things through the transfer of data from one place
+  to another. HTTPS is a secure version of this protocol.
+
+- When you see an address such as https://www.example.com you are actually implicitly
+  visiting that address with a / at the end of it.
+
+- The path is what exists after that slash.
+  For example, https://www.example.com/folder/file.html visits example.com and
+  browses to the folder directory, and then visits the file named file.html.
+
+- The .com is called a top-level domain that is used to denote the location or
+  type of organization associated with this address.
+
+- https in this address is the protocol that is used to connect to that web address.
+  By protocol, we mean that HTTP utilizes GET or POST requests to ask for information
+  from a server. For example, you can launch Google Chrome, right-click,
+  and click inspect. When you open the developer tools and visit Network,
+  selecting Preserve log, you will see Request Headers. You’ll see mentions of GET.
+  This is possible in other browsers as well, using slightly different methods.
+
+- For example, when issuing a GET request, your computer may send the following
+  to a server:
+
+    GET / HTTP/2
+    Host: www.harvard.edu
+    Notice that this requests via HTTP the content served on www.harvard.edu.
+
+- Generally, after making a request to a server, you will receive the following
+  in Response Headers:
+
+    HTTP/2 200
+    Content-Type: text/html
+
+- This approach to inspecting these logs may be a bit more complicated than need be.
+  You can analyze the work of HTTP protocols at cs50.dev.
+  For example, type the following in your terminal window:
+
+    curl -I https://www.harvard.edu/
+
+ Notice that the output of this command returns all the header values of the responses of the server.
+
+- Via developer tools in your web browser, you can see all the HTTP requests when browsing to the above website.
+- Further, execute the following command in your terminal window:
+
+    curl -I https://harvard.edu
+
+    HTTP/2 200
+    server: nginx
+    date: Tue, 06 May 2025 16:56:44 GMT
+    content-type: text/html; charset=UTF-8
+    vary: Accept-Encoding
+    host-header: a9130478a60e5f9135f765b23f26593b
+    link: <https://www.harvard.edu/>; rel=shortlink
+    x-rq: ams5 0 30 9980
+    accept-ranges: bytes
+    x-cache: HIT
+    cache-control: max-age=300, must-revalidate
+
+ Notice that you will see a 301 response, providing a hint to a browser of where it can find the correct website.
+
+- Similarly, execute the following in your terminal window:
+
+    curl -I http://www.harvard.edu/
+
+  Notice that the s in https has been removed.
+  The server response will show that the response is 301, meaning that the website has permanently moved.
+
+- Similar to 301, a code of 404 means that a specified URL has not been found.
+  There are numerous other response codes, such as:
+
+    200 OK
+    301 Moved Permanently
+    302 Found
+    304 Not Modified
+    304 Temporary Redirect
+    401 Unauthorized
+    403 Forbidden
+    404 Not Found
+    418 I'm a Teapot
+    500 Internal Server Error
+    503 Service Unavailable
+
+- It’s worth mentioning that 500 errors are always your fault as the developer when
+  they concern a product or application of your creation.
+  This will be especially important for next week’s problem set,
+  and potentially for your final project!
+
+
+### HTML ###
+
+- HTML or hypertext markup language is made up of tags,
+  each of which may have some attributes that describe it.
+
+- In your terminal, type code hello.html and write code as follows:
+<!DOCTYPE html>
+
+<!-- Demonstrates HTML -->
+
+<html lang="en">
+    <head>
+        <title>hello, title</title>
+    </head>
+    <body>
+        hello, body
+    </body>
+</html>
+
+Notice that the html tag both opens and closes this file.
+Further, notice the lang attribute, which modifies the behavior of the html tag.
+Also, notice that there are both head tags and body tags.
+Indentation is not required but does suggest a hierarchy.
+
+- You can serve your code by typing http-server.
+  This served content is now available on a very long URL.
+  If you click it, you can visit the website generated by your own code.
+
+- When you visit this URL, notice that the file name hello.html appears at the end of this URL.
+  Further, notice, based upon the URL, that the server is serving via port 8080.
+
+- The hierarchy of tags can be represented as follows:
+
+                    document
+                       |
+                       v
+                      html
+                       |
+                      ..
+                     .  .
+                    .    .
+           head <---      ---> body
+             |                  |
+             v                  v
+           title           hello, body
+             |
+             v
+        hello, title
+
+- Knowledge of this hierarchy will be useful later as we learn JavaScript.
+
+- The browser will read your HTML file top to bottom and left to right.
+
+- Because whitespace and indentation are effectively ignored in HTML,
+  you will need to use <p> paragraph tags to open and close a paragraph.
+  Consider the following:
+
+    <!DOCTYPE html>
+
+    <!-- Demonstrates paragraphs -->
+
+    <html lang="en">
+        <head>
+            <title>paragraphs</title>
+        </head>
+        <body>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus convallis scelerisque quam, vel hendrerit lectus viverra eu. Praesent posuere eget lectus ut faucibus. Etiam eu velit laoreet, gravida lorem in, viverra est. Cras ut purus neque. In porttitor non lorem id lobortis. Mauris gravida metus libero, quis maximus dui porta at. Donec lacinia felis consectetur venenatis scelerisque. Nulla eu nisl sollicitudin, varius velit sit amet, vehicula erat. Curabitur sollicitudin felis sit amet orci mattis, a tempus nulla pulvinar. Aliquam erat volutpat.
+            </p>
+            <p>
+                Mauris ut dui in eros semper hendrerit. Morbi vel elit mi. Sed sit amet ex non quam dignissim dignissim et vel arcu. Pellentesque eget elementum orci. Morbi ac cursus ex. Pellentesque quis turpis blandit orci dapibus semper sed non nunc. Nulla et dolor nec lacus finibus volutpat. Sed non lorem diam. Donec feugiat interdum interdum. Vivamus et justo in enim blandit fermentum vel at elit. Phasellus eu ante vitae ligula varius aliquet. Etiam id posuere nibh.
+            </p>
+            <p>
+                Aenean venenatis convallis ante a rhoncus. Nullam in metus vel diam vehicula tincidunt. Donec lacinia metus sem, sit amet egestas elit blandit sit amet. Nunc egestas sem quis nisl mattis semper. Pellentesque ut magna congue lorem eleifend sodales. Donec tortor tortor, aliquam vitae mollis sed, interdum ut lectus. Mauris non purus quis ipsum lacinia tincidunt.
+            </p>
+            <p>
+                Integer at justo lacinia libero blandit aliquam ut ut dui. Quisque tincidunt facilisis venenatis. Nullam dictum odio quis lorem luctus, vel malesuada dolor luctus. Aenean placerat faucibus enim a facilisis. Maecenas eleifend quis massa sed eleifend. Ut ultricies, dui ac vulputate hendrerit, ex metus iaculis diam, vitae fermentum libero dui et ante. Phasellus suscipit, arcu ut consequat sagittis, massa urna accumsan massa, eu aliquet nulla lorem vitae arcu. Pellentesque rutrum felis et metus porta semper. Nam ac consectetur mauris.
+            </p>
+            <p>
+                Suspendisse rutrum vestibulum odio, sed venenatis purus condimentum sed. Morbi ornare tincidunt augue eu auctor. Vivamus sagittis ac lectus at aliquet. Nulla urna mauris, interdum non nibh in, vehicula porta enim. Donec et posuere sapien. Pellentesque ultrices scelerisque ipsum, vel fermentum nibh tincidunt et. Proin gravida porta ipsum nec scelerisque. Vestibulum fringilla erat at turpis laoreet, nec hendrerit nisi scelerisque.
+            </p>
+            <p>
+                Sed quis malesuada mi. Nam id purus quis augue sagittis pharetra. Nulla facilisi. Maecenas vel fringilla ante. Cras tristique, arcu sit amet blandit auctor, urna elit ultricies lacus, a malesuada eros dui id massa. Aliquam sem odio, pretium vel cursus eget, scelerisque at urna. Vestibulum posuere a turpis consectetur consectetur. Cras consequat, risus quis tempor egestas, nulla ipsum ornare erat, nec accumsan nibh lorem nec risus. Integer at iaculis lacus. Integer congue nunc massa, quis molestie felis pellentesque vestibulum. Nulla odio tortor, aliquam nec quam in, ornare aliquet sapien.
+            </p>
+        </body>
+    </html>
+
+Notice that paragraphs start with a <p> tag and end with a </p> tag.
+
+- HTML allows for the representation of headings:
+
+    <!DOCTYPE html>
+
+    <!-- Demonstrates headings (for chapters, sections, subsections, etc.) -->
+
+    <html lang="en">
+
+        <head>
+            <title>headings</title>
+        </head>
+
+        <body>
+
+            <h1>One</h1>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus convallis scelerisque quam, vel hendrerit lectus viverra eu. Praesent posuere eget lectus ut faucibus. Etiam eu velit laoreet, gravida lorem in, viverra est. Cras ut purus neque. In porttitor non lorem id lobortis. Mauris gravida metus libero, quis maximus dui porta at. Donec lacinia felis consectetur venenatis scelerisque. Nulla eu nisl sollicitudin, varius velit sit amet, vehicula erat. Curabitur sollicitudin felis sit amet orci mattis, a tempus nulla pulvinar. Aliquam erat volutpat.
+            </p>
+
+            <h2>Two</h2>
+            <p>
+                Mauris ut dui in eros semper hendrerit. Morbi vel elit mi. Sed sit amet ex non quam dignissim dignissim et vel arcu. Pellentesque eget elementum orci. Morbi ac cursus ex. Pellentesque quis turpis blandit orci dapibus semper sed non nunc. Nulla et dolor nec lacus finibus volutpat. Sed non lorem diam. Donec feugiat interdum interdum. Vivamus et justo in enim blandit fermentum vel at elit. Phasellus eu ante vitae ligula varius aliquet. Etiam id posuere nibh.
+            </p>
+
+            <h3>Three</h3>
+            <p>
+                Aenean venenatis convallis ante a rhoncus. Nullam in metus vel diam vehicula tincidunt. Donec lacinia metus sem, sit amet egestas elit blandit sit amet. Nunc egestas sem quis nisl mattis semper. Pellentesque ut magna congue lorem eleifend sodales. Donec tortor tortor, aliquam vitae mollis sed, interdum ut lectus. Mauris non purus quis ipsum lacinia tincidunt.
+            </p>
+
+            <h4>Four</h4>
+            <p>
+                Integer at justo lacinia libero blandit aliquam ut ut dui. Quisque tincidunt facilisis venenatis. Nullam dictum odio quis lorem luctus, vel malesuada dolor luctus. Aenean placerat faucibus enim a facilisis. Maecenas eleifend quis massa sed eleifend. Ut ultricies, dui ac vulputate hendrerit, ex metus iaculis diam, vitae fermentum libero dui et ante. Phasellus suscipit, arcu ut consequat sagittis, massa urna accumsan massa, eu aliquet nulla lorem vitae arcu. Pellentesque rutrum felis et metus porta semper. Nam ac consectetur mauris.
+            </p>
+
+            <h5>Five</h5>
+            <p>
+                Suspendisse rutrum vestibulum odio, sed venenatis purus condimentum sed. Morbi ornare tincidunt augue eu auctor. Vivamus sagittis ac lectus at aliquet. Nulla urna mauris, interdum non nibh in, vehicula porta enim. Donec et posuere sapien. Pellentesque ultrices scelerisque ipsum, vel fermentum nibh tincidunt et. Proin gravida porta ipsum nec scelerisque. Vestibulum fringilla erat at turpis laoreet, nec hendrerit nisi scelerisque.
+            </p>
+
+            <h6>Six</h6>
+            <p>
+                Sed quis malesuada mi. Nam id purus quis augue sagittis pharetra. Nulla facilisi. Maecenas vel fringilla ante. Cras tristique, arcu sit amet blandit auctor, urna elit ultricies lacus, a malesuada eros dui id massa. Aliquam sem odio, pretium vel cursus eget, scelerisque at urna. Vestibulum posuere a turpis consectetur consectetur. Cras consequat, risus quis tempor egestas, nulla ipsum ornare erat, nec accumsan nibh lorem nec risus. Integer at iaculis lacus. Integer congue nunc massa, quis molestie felis pellentesque vestibulum. Nulla odio tortor, aliquam nec quam in, ornare aliquet sapien.
+            </p>
+
+        </body>
+
+    </html>
+
+ Notice that <h1>, <h2>, and <h3> denote different levels of headings.
+
+- We can also create unordered lists within HTML:
+    <!DOCTYPE html>
+
+    <!-- Demonstrates (ordered) lists -->
+
+    <html lang="en">
+        <head>
+            <title>list</title>
+        </head>
+        <body>
+            <ul>
+                <li>foo</li>
+                <li>bar</li>
+                <li>baz</li>
+            </ul>
+        </body>
+    </html>
+
+Notice that the <ul> tag creates an unordered list containing three items.
+
+We can also create ordered lists within HTML:
+<!DOCTYPE html>
+
+<!-- Demonstrates (ordered) lists -->
+
+<html lang="en">
+    <head>
+        <title>list</title>
+    </head>
+    <body>
+        <ol>
+            <li>foo</li>
+            <li>bar</li>
+            <li>baz</li>
+        </ol>
+    </body>
+</html>
+
+Notice that the <ol> tag creates an ordered list containing three items.
+
+- We can also create a table in HTML:
+    <!DOCTYPE html>
+
+    <!-- Demonstrates table -->
+
+    <html lang="en">
+        <head>
+            <title>table</title>
+        </head>
+        <body>
+            <table>
+                <tr>
+                    <td>1</td>
+                    <td>2</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>5</td>
+                    <td>6</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>8</td>
+                    <td>9</td>
+                </tr>
+                <tr>
+                    <td>*</td>
+                    <td>0</td>
+                    <td>#</td>
+                </tr>
+            </table>
+        </body>
+    </html>
+
+Tables also have tags that open and close each element within. Also, notice the syntax for comments in HTML.
+
+- Images can also be utilized within HTML:
+    <!DOCTYPE html>
+
+    <!-- Demonstrates image -->
+
+    <html lang="en">
+        <head>
+            <title>image</title>
+        </head>
+        <body>
+            <img alt="photo of bridge" src="bridge.png">
+        </body>
+    </html>
+
+Notice that src="bridge.png" indicates the path where the image file can be located.
+
+- Videos can also be included in HTML:
+
+<!DOCTYPE html>
+
+<!-- Demonstrates video -->
+
+<html lang="en">
+    <head>
+        <title>video</title>
+    </head>
+    <body>
+        <video controls muted>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </body>
+</html>
+
+Notice that the type attribute designates that this is a video of type mp4. Further, notice how controls and muted are passed to video.

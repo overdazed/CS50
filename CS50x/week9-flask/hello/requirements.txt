@@ -1,0 +1,3 @@
+# specify the libraries you are going to use
+Flask
+# pip install -r requirements.txt will install all libraries on the system

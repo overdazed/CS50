@@ -1,0 +1,27 @@
+<!-- 3. -->
+  <!-- pasted from register, because it is similar -->
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote
+{% endblock %}
+
+{% block main %}
+    <h2 class="text-center mb-3">Get Stock Quote</h2>
+    <!-- create a new form -->
+    <!-- allows the user to enter the symbol of the stock that they are trying to find the price for -->
+    <form action="{{ url_for('quote') }}" method="post" class="w-25 mx-auto">
+        <input type="text" name="symbol" autofocus placeholder="Symbol" class="form-control mb-4 ps-3" >
+        <button type="submit" class="btn btn-primary w-100">Get Quote</button>
+    </form>
+    <!-- when user is searching for a symbol, display the result -->
+    {% if quote %}
+    <!-- value that is provided when user calls this code  -->
+     <!--  display name and symbol -->
+        <div class="w-25 mx-auto mt-4 text-center">
+            <h3>{{ quote['name'] }} ({{ quote['symbol'] }})</h3>
+            <p>Price: {{ quote['price']|usd }}</p>
+        </div>
+    {% endif %}
+{% endblock %}

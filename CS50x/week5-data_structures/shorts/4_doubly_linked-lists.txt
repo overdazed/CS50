@@ -1,0 +1,149 @@
+Doubly-Linked Lists
+
+- Singly-linked lists really extend our ability to collect and
+organize data, but they suffer from a crucial limitation.
+    - We can only ever move in one direction through the list.
+
+- Consider the implication that would have for trying to delete a node.
+
+- A doubly-linked list, by contrast, allows us to move forward and
+backward through the list, all by simply adding one extra
+pointer to our struct definition.
+
+
+typedef struct dllist
+{
+    VALUE val;
+    struct dllist* prev;
+    struct dllist* next;
+}
+dllnode;
+
+
+- In order to work with linked lists effectively, there are a
+number of operations that we need to understand:
+
+1. Create a linked list when it doesn't already exist.
+2. Search through a linked list to find an element.
+3. Insert a new node into the linked list.
+
+    dllnode* insert(dllnode* head, VALUE val);
+
+list ->------        ------        ------        ------
+       |NULL| -------|    | -------|    | -------|    |
+       ------ |      ------ |      ------ |      ------
+       | 15 |<-    ->| 9  |<-    ->| 13 |<-    ->| 10 |
+       ------      | ------      | ------      | ------
+       |    |------- |    |------- |    |------- |NULL|
+       ------        ------        ------        ------
+
+    a. Dynamically allocate space for a new dllnode.
+
+        malloc() space for the node
+        ------
+        |    |
+        ------
+        |    |
+        ------
+        |    |
+        ------
+
+    b. Check to make sure we didn't run out of memory.
+    c. Populate and insert the node at the beginning of the linked list.
+
+        ------
+  new ->|NULL|<---
+        ------   |
+        | 12 |   |
+        ------   |
+  ------|    |   |
+  |1.   ------   |
+  |       --------
+  |       |
+list ->------        ------        ------        ------
+  |    |NULL| -------|    | -------|    | -------|    |
+  |    ------ |      ------ |      ------ |      ------
+  |--->| 15 |<-    ->| 9  |<-    ->| 13 |<-    ->| 10 |
+       ------      | ------      | ------      | ------
+       |    |------- |    |------- |    |------- |NULL|
+       ------        ------        ------        ------
+
+    d. Fix the prev pointer of the old head of the linked list.
+
+list ->------        ------        ------        ------        ------
+new -->|NULL| -------|    | -------|    | -------|    | -------|    |
+       ------ |      ------ |      ------ |      ------ |      ------
+       | 12 |<-    ->| 15 |<-    ->| 9  |<-    ->| 13 |<-    ->| 10 |
+       ------      | ------      | ------      | ------      | ------
+       |    |------- |    |------- |    |------- |    |------- |    |
+       ------        ------        ------        ------        ------
+
+    e. Return a pointer to the new head of the linked list.
+
+
+4. Delete a single element from a linked list.
+
+    void delete(dllnode* target);
+
+                                                   x
+    delete(x);                                     |
+                                                   v
+list ->------        ------        ------        ------        ------
+new -->|NULL| -------|    | -------|    | -------|    | -------|    |
+       ------ |      ------ |      ------ |      ------ |      ------
+       | 12 |<-    ->| 15 |<-    ->| 9  |<-    ->| 13 |<-    ->| 10 |
+       ------      | ------      | ------      | ------      | ------
+       |    |------- |    |------- |    |------- |    |------- |    |
+       ------        ------        ------        ------        ------
+
+    a. Fix the pointers of the surrounding nodes to "skip over" target.
+
+                                                   x
+    delete(x);                               ------|--------------
+                                             |     v              |
+list ->------        ------        ------    |   ------        ------
+       |NULL| -------|    | -------|    | -------|    |        |    |
+       ------ |      ------ |      ------ |  |   ------  ----->------
+       | 12 |<-    ->| 15 |<-    ->| 9  |<-  |   | 13 |  |   ->| 10 |
+       ------      | ------      | ------<----   ------  |   | ------
+       |    |------- |    |------- |    |        |    |------- |    |
+       ------        ------        ------        ------  |     ------
+                                      |                  |
+                                      --------------------
+
+                                             ---------------------
+                                             |                   |
+list ->------        ------        ------    |                 ------
+       |NULL| -------|    | -------|    |    |                 |    |
+       ------ |      ------ |      ------    |                 ------
+       | 12 |<-    ->| 15 |<-    ->| 9  |<----           ----->| 10 |
+       ------      | ------      | ------                |     ------
+       |    |------- |    |------- |    |                |     |    |
+       ------        ------        ------                |     ------
+                                      |                  |
+                                      --------------------
+
+    b. Free target.
+
+list ->------        ------        ------        ------
+       |NULL| -------|    | -------|    | -------|    |
+       ------ |      ------ |      ------ |      ------
+       | 12 |<-    ->| 15 |<-    ->| 9  |<-    ->| 10 |
+       ------      | ------      | ------      | ------
+       |    |------- |    |------- |    |------- |    |
+       ------        ------        ------        ------
+5. Delete an entire linked list.
+
+
+- Linked lists, of both the singly- and doubly-linked varieties,
+support extremely efficient insertion and deletion of elements.
+    - In fact, these operations can be done in constant time.
+
+- What's the downside? Remember how we had to find an
+element? We've lost the ability to randomly-access list elements.
+    - Accessing a desired element may now take linear time.
+
+To delete an element:
+1. move one pointer
+2. move another pointer
+3. free (x)

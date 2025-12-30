@@ -1,0 +1,53 @@
+Defining Custom Data Types
+
+- The C keyword typedef provides a way to create a shorthand
+  or rewritten name for data types.
+
+- The basic idea is to first define a type in the normal way,
+  then alias it to something else.
+
+typedef <old name> <new name>;
+
+typedef unsigned char byte;
+
+cs50.h
+typedef char* string;
+
+
+
+// eg. define a car
+
+struct car
+{
+    int year;
+    char model[10];
+    char plate[7];
+    int odometer;
+    double engine_size;
+};
+
+typedef struct car car_t;
+
+// alternative
+typedef struct car
+{
+    int year;
+    char model[10];
+    char plate[7];
+    int odometer;
+    double engine_size;
+}
+car_t;
+
+
+
+
+// variable declaration
+
+// struct car mycar;
+car_t mycar;
+
+// field accessing
+mycar.year = 2011;
+mycar.plate = "CS50";
+mycar.odometer = 50505;

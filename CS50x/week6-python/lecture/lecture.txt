@@ -1,0 +1,148 @@
+Python
+
+Python is a representative of a type of programming language
+referred to as a higher-level language, which does a lot of
+that lower-level stuff for you.
+
+You don't have to manage your own memory.
+You can iterate over things much more quickly, than using
+a traditional for-loop as in C.
+
+Python is easier and more pleasant, daresay, more fun to use.
+
+It has an ecosystem of libraries, being code that other
+people wrote that you can use.
+
+Easier to get work done.
+
+---------------------------------------
+- no semicolon
+- \n is not needed
+- print instead of printf
+
+
+libraries in python = modules & packages
+import cs50
+
+// If you only want to import one or specific things
+from cs50 import get_string
+
+get_float, get_int prompts until it gets the right data type
+
+from cs50 import get_float, get_int, get_string
+
+// In c
+string answer = get_string("What's your name? ");
+printf("hello, %s\n", answer);
+
+// In python
+answer = get_string("What's your name? ")
+// 1. way concatenate them together
+print("hello, " + answer)
+// 2. way
+print("hello,", answer)
+// 3. way, variable interpolation
+// format string, {placeholder}
+print(f"hello, {answer}")
+
+--------------------------------------
+Data Types
+
+bool
+float
+int
+str
+
+
+Data Structures
+range (gives a range of values)
+list (similar to arrays) (linked list automatically)
+tuple
+dict
+set
+...
+
+--------------------------------------
+
+if x < y:
+    print("x is less than y")
+else:
+    print("x is not less than y")
+
+
+
+if x < y:
+    print("x is less than y")
+elif x > y:
+    print("x is greater than y")
+else:
+    print("x is equal to y")
+
+
+---------------------------------------------------
+loops
+
+i = 0
+while i < 3:
+    print("meow")
+    i += 1
+
+# not a good way, what if you need 100
+for i in [0, 1, 2]:
+    print("meow")
+
+# better way, gives a range of values
+for i in range(3):
+    print("meow")
+
+
+# stylistically better
+for _ in range(3):
+    print("meow")
+
+-----------------------------------------------------
+truncation
+
+floating point impressision is still an issue
+
+--------------------
+integer overflow is not a thing
+
+--------------------
+exceptions
+
+terminates a program, because something unexpected happens,
+something exceptional is a bad thing.
+
+How to detect is something has gone wrong?
+You can try to do something instead in Python as opposed
+to just blindly doing it.
+
+try:
+    n = int(input("Input: "))
+    print("Integer.")
+except ValueError:
+    print("Not integer.")
+-----------------------------------------
+
+docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range
+
+gives you the length of a list
+len
+---------------------------------------
+dict
+
+short for dictionary, gives you exactly that- key value pairs
+
+    key    |    value
+-------------------------
+           |
+           |
+           |
+           |
+           |
+
+-----------------------------------------
+command-line functions
+-------------------------------
+pip install qrcode

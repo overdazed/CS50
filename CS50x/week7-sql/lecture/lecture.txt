@@ -1,0 +1,189 @@
+flat-file database:
+simplest type of database in the world, whereby you use just
+a text file, a file in which you can store maybe some rows and columns.
+
+csv
+comma-seperated values
+- all of your data in a csv file is stored row by row by row,
+or technically line by line by line.
+Each entry has a line of its own.
+For the notion of columns, you can do this in a number of ways.
+You can tell a software to interpret those commas.
+
+
+
+SQL
+Structured Query Language
+
+C - Create, Insert -> INSERT INTO table (column, ...) VALUES(value, ...);
+R - Read -> SELECT columns FROM table;
+U - Update -> UPDATE table SET column = value WHERE condition;
+D - Delete, Drop -> DELETE FROM table WHERE condition;
+
+
+Data in databases is stored in tables.
+Tables have rows and columns. (sheets - spreadsheets)
+
+CREATE TABLE table (column type, ...);
+
+
+sqlite3
+lightweight version of sequal
+
+
+# create a new database
+sqlite3 FILE
+# eg.
+sqlite3 favorites.db
+
+sqlite> .mode csv
+
+# import .csv file into a table
+sqlite> .import favorites.csv favorites
+sqlite> .quit
+
+$ sqlite3 favorites.db
+
+# schema = design of database
+sqlite> .schema
+
+# select everything from the favorites table
+sqlite> SELECT * FROM favorites;
+
+# select specific column
+SELECT Language FROM favorites;
+
+
+BUILT IN FUNCTIONS
+
+AVG
+COUNT
+DISTINCT
+LOWER
+MAX
+MIN
+UPPER
+...
+
+# How many people submitted this form?
+SELECT COUNT(*) FROM favorites;
+
+# get unique values from everyones favorite language
+SELECT DISTINCT Language FROM favorites;
+
+# How many are there?
+SELECT COUNT(DISTINCT Language) FROM favorites;
+
+GROUP BY
+LIKE
+LIMIT
+ORDER BY
+WHERE
+...
+
+# select the count of all of the rows from favorites, where the language equals to 'C'
+SELECT COUNT(*) FROM favorites WHERE language = 'C';
+
+# How many people liked hello world
+SELECT COUNT(*) FROM favorites WHERE language = 'C' AND Problem = 'Mario';
+
+
+# Care about not only for 'Mario' Problem, but the follow on Problem, hello it's me
+# When I want to check for either of those
+SELECT COUNT(*) FROM favorites WHERE language = 'C' AND (problem = 'DNA' OR problem = 'Mario');
+
+# LIKE
+# select something which if beginning with Hello, % and ends with other
+# eg. Here 'Hello, World' and 'Hello, It's me'
+SELECT COUNT(*) FROM favorites WHERE Language = 'C' AND problem LIKE 'Hello, %'
+
+
+# GROUP BY
+# Group similar values together
+SELECT Language, COUNT(*) FROM favorites GROUP BY Language;
+
+# Order the Grouped, sorts ascending ASC
+SELECT Language, COUNT(*) FROM favorites GROUP BY Language ORDER BY COUNT(*);
+
+# sort by largest to smallest, descending DESC
+SELECT Language, COUNT(*) FROM favorites GROUP BY Language ORDER BY COUNT(*) DESC;
+
+# rename the columns
+SELECT Language, COUNT(*) AS n FROM favorites GROUP BY Language ORDER BY n DESC;
+
+# LIMIT
+# What is everyones most popular language
+SELECT Language, COUNT(*) AS n FROM favorites GROUP BY Language ORDER BY n DESC LIMIT 1;
+
+
+INSERT INTO favorites (Language, Problem) VALUES('SQL', 'Fiftyville');
+
+# see what happened
+SELECT * FROM favorites;
+
+NULL = absence of a value
+
+# Delete SQL again
+DELETE FROM favorites WHERE Timestamp IS NULL;
+
+# set multiple
+UPDATE table SET column = value, colum= value, column = value WHERE condition;
+UPDATE favorites SET Language = 'SQL', Problem = 'Fiftyville';
+
+# see what happened
+SELECT * FROM favorites;
+
+
+IMDb
+Internet Movie Database
+.tsv
+
+
+
+------------------------------------------
+using SQL in Python
+
+from cs50 import SQL
+
+race contitions
+
+
+META on Instagram presumably, to updated most liked
+rows = db.execute("SELECT likes FROM posts WHERE id = ?", id);
+likes = rows[0]["likes"]
+db.execute("UPDATE posts SET likes = ? WHERE id = ?", likes + 1, id);
+
+BEGIN TRANSACTION
+COMMIT
+ROLLBACK
+
+db.execute("BEGIN TRANSACTION")
+rows = db.execute("SELECT likes FROM posts WHERE id = ?", id);
+likes = rows[0]["likes"]
+db.execute("UPDATE posts SET likes = ? WHERE id = ?", likes + 1, id);
+db.execute("COMMIT")
+
+
+SQL injection attacks
+
+
+# implement login example
+rows = db.execute("SELECT * FROM users WHERE username = ? AND password = ?", username, password)
+
+if rows:
+    ...
+
+# plug in values from form
+rows = db.execute(f"SELECT * FROM users WHERE username = '{username'} AND password = '{password}'")
+
+if rows:
+    ...
+
+# WE DONT USE FORMAT STRINGS IN SQL, IT DEMONSTRATES A SQL-injection attack
+# let's plug in
+# edu'-- closes
+# -- = ignore everything to the right
+rows = db.execute(f"SELECT * FROM users WHERE username = 'malan@harvard.edu'--' AND password = '{password}'")
+
+if rows:
+    ...

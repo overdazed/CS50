@@ -1,0 +1,250 @@
+### Quick Technical Design Principles ###
+
+1. Each table should be a collection of a single entity
+- For example, we should have a different table for
+  each of employees, employee relationships, songs and artists.
+
+eg.
+
+youtunes.db
+
+employees
++-------------------------+
+| name  | role            |
++-------+-----------------+
+| Alice | IT Stuff        |
+| Laura | General Manager |
++-------------------------+
+
+employee_relationships
++---------------------+
+| manager  | employee |
++----------+----------+
+| Laura    | Alice    |
++---------------------+
+
+2. Each piece of data should be stored in a single location,
+and thereafter referred to via its ID, aka primary key.
+- For example, we should ensure every employee has an ID, and use that
+  ID in the employee relationships table.
+
+eg.
+
+employees
++----+-------+----------+
+| id | name  | role     |
++----+-------+----------+
+| 1  | Alice | IT Stuff |
+-------------------------
+| 2  | Laura | General  |
+|    |       | Manager  |
++----+-------+----------+
+
+employee_relationships
++--------------------------+
+| manager_id | employee_id |
++------------+-------------+
+| 2          | 1           |
++--------------------------+
+
+
+### Database Design Practice ###
+
+Create a Database
+
+1. In your terminal, use sqlite3 friends.db to create a new database.
+2. Create a table, also named friends, with at least two columns
+   id, name, and at least one additional friend attribute you'd like to store.
+   Denote id as the 'primary key'.
+
+CREATE TABLE "friend" (
+    "id",
+    "frist_name",
+    "last_name",
+    PRIMARY KEY("id")
+);
+
+# we are missing something, the TYPES
+
+CREATE TABLE "friend" (
+    "id" INTEGER,
+    "frist_name" TEXT,
+    "last_name" TEXT,
+    PRIMARY KEY("id")
+);
+
+# specify restrictions, like "NOT NULL"
+# CREATE TABLE IF NOT EXISTS "friend"
+
+CREATE TABLE "friend" (
+    "id" INTEGER NOT NULL,
+    "frist_name" TEXT NOT NULL,
+    "last_name" TEXT NOT NULL,
+    PRIMARY KEY("id")
+);
+
+NOT NULL = "required"
+
+.schema
+
+
+### Insert into a Database ###
+
+Ensure you're still in your sqlite prompt by looking at your terminal prefix.
+
+1. Use 'INSERT INTO' to add at least 3 friends to your table
+INSERT INTO tablename (column1, column2);
+VALUES (value1, value2);
+INSERT INTO friend (first_name, last_name) VALUES ("Carter", "Zenke");
+
+2. Use 'SELECT' to ensure that your friends have been ac
+SELECT * FROM friend;
+
+3. Giving specific id
+INSERT INTO friend (first_name, last_name, id) VALUES ("Jonh", "Harbort", 5);
+# What happens when I type the same id for different person?
+Runtime error: UNIQUE constraint failed: friend.id (19)
+id must be unique
+
+# What if we don't specify the id further?
+INSERT INTO friend (first_name, last_name) VALUES ("Alena", "Smith");
+# next id will be based on the last id
+
+
+
+Problem Set: Songs
+
+songs.db
+
+songs
++----+------------------------------+-------+-------------+-----------+
+| id | name                         | tempo | duration_ms | artist_id |
++----+------------------------------+-------+-------------+-----------+
+| 1  | Something Comforting         | 144   | 282         | 23        |
+| 2  | Drive                        | 142   | 196         | 45        |
++----+------------------------------+-------+-------------+-----------+
+
+artists
++-----+-------------------------+-----------+-------------+
+| id  | name                    | birthyear | label       |
++-----+-------------------------+-----------+-------------+
+| 23  | Porter Robinson         | 1992      | Mom+Pop     |
+| 45  | Oh Wonder               | 1990      | Republic    |
++-----+-------------------------+-----------+-------------+
+
+sqlite3 songs.db
+
+sqlite> .schema
+
+# queries to use
+1. Selecting
+
+SELECT name
+FROM songs
+WHERE duration < 240;
+
+2. Ordering
+
+SELECT *
+FROM songs
+WHERE tempo > 100
+ORDER BY tempo DESC;
+
+3. Limiting
+
+SELECT *
+FROM songs
+WHERE tempo > 100
+ORDER BY tempo ASC
+LIMIT 1;
+
+4. Aggregating
+
+COUNT()
+MIN()
+MAX()
+AVG()
+SUM()
+
+SELECT COUNT(*) AS n
+FROM songs
+WHERE tempo > 100;
+
+5. JOIN
+
+SELECT *
+FROM songs
+JOIN artists
+ON songs.artist_id = artists.id
+WHERE artists.name = "Oh Wonder";
+
+LIKE
+% indicates wildcard characters in relative location of string:
+
++------------------------------------+-------------------------------------------------------+
+| WHERE title LIKE "%Percy Jackson"  | All titles with Percy Jackson at the end              |
++------------------------------------+-------------------------------------------------------+
+| WHERE title LIKE "Percy Jackson%"  | All titles with Percy Jackson at the beginning        |
++------------------------------------+-------------------------------------------------------+
+| WHERE title LIKE "%Percy Jackson%" | All titles with Percy Jackson somewhere in the string |
++------------------------------------+-------------------------------------------------------+
+
+
+1. sql
+List the names of all songs in the database.
+
+SELECT name FROM songs;
+
+2. sql
+List the names of all songs in increasing order of tempo.
+SELECT name FROM songs ORDER BY tempo;
+# see also tempo
+
+SELECT name, tempo FROM songs ORDER BY tempo;
+
+3. sql
+List the names of the top 5 longest songs, in descending order of length.
+
+SELECT name, duration_ms FROM songs ORDER BY duration_ms DESC LIMIT 5;
+
+4. sql
+List the names of any songs that have danceability, energy, and valence greater than 0.75.
+
+SELECT name, danceability, energy, valence FROM songs
+WHERE danceability > 0.75
+AND energy > 0.75
+AND valence > 0.75;
+
+5. sql
+Find the average energy of all the songs.
+
+SELECT AVG(energy) FROM songs;
+
+
+# List all songs from Oh Wonder
+SELECT *
+FROM songs
+WHERE artist_id =
+(
+    SELECT id
+    FROM artists
+    WHERE name = "Oh Wonder"
+);
+
+6. sql
+List the names of songs that are by Post Malone.
+
+SELECT name FROM songs WHERE
+artist_id =
+(SELECT id FROM artists
+WHERE name = 'Post Malone');
+
+7. sql
+Find the average energy of songs that are by Drake.
+
+SELECT AVG(energy) FROM songs WHERE artist_id = (SELECT id FROM artists WHERE name = "Drake");
+
+8. sql
+List the names of the songs that feature other artists.
+
+SELECT name FROM songs WHERE name LIKE "%feat.%";

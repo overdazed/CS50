@@ -1,0 +1,37 @@
+<!-- tell flask how to imbed this snippet into the full layout -->
+<!--  please extent layout.html with the context of this file -->
+{% extends "layout.html" %}
+
+<!-- <!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+
+        <meta name="viewport" content="initial-scale=1, width=device-width">
+        <title>hello</title>
+    </head>
+    <body> -->
+        <!-- hello, {{ placeholder }} -->
+        <!-- hello, {{ name }} -->
+
+        <!-- if not specified, it will admit to the same URL, e.g. "/" -->
+
+<!-- define block of code that I want flask to substitute for me -->
+{% block body %}
+
+<!-- when you change get to "post" you get an 405 error -->
+<!-- by default, when you create a route using flask, only "get" is going to be supported -->
+    <!-- <form action="/greet" method="get"> -->
+        <!-- there is no /greet route now, submit to "/" -->
+    <!-- <form action="/" method="post"> get rid of action, because the bworser by default assumes you want to submit to the same URL -->
+    <form method="post">
+        <input autocomplete="off" autofocus name="name" placeholder="Name" type="text">
+        <button type="submit">Greet</button>
+    </form>
+
+{% endblock %}
+
+    <!-- </body>
+
+</html> -->

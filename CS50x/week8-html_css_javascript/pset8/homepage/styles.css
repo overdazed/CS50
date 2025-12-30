@@ -1,0 +1,387 @@
+/* CSS Variables for light mode (default) */
+:root {
+  --bg-color: #fff; /* Background color for light mode (white) */
+  --text-color: #212529; /* Main text color (dark gray/black) */
+  --link-color: #0d6efd; /* Link color (Bootstrap blue) */
+  --btn-primary-bg: #0d6efd; /* Primary button background color */
+  --btn-secondary-bg: #6c757d; /* Secondary button background color (gray) */
+  --border-bottom-color: rgb(73, 80, 87); /* Border bottom color for headers etc. */
+  --footer-bg: #f8f9fa; /* Footer background color */
+  --navbar-brand-color: inherit; /* Navbar brand text color (inherit default) */
+  --navbar-bg: #fff; /* or whatever your navbar background is in light mode */
+}
+
+/* Light mode (default) */
+body.light-mode {
+  background-color: var(--bg-color); /* white */
+  color: var(--text-color); /* dark gray/black */
+}
+
+/* Links in light mode */
+body.light-mode a {
+  color: var(--link-color); /* blue */
+}
+
+/* Primary buttons in light mode */
+body.light-mode .btn-primary {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: #fff; /* white text */
+  transition: color 0.3s ease;
+}
+
+/* Secondary buttons in light mode */
+body.light-mode .btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  border-color: var(--btn-secondary-bg);
+  color: #fff; /* white text */
+  transition: color 0.3s ease;
+}
+
+/* Bottom border color for elements with .border-bottom */
+body.light-mode .border-bottom {
+  border-bottom-color: var(--border-bottom-color);
+}
+
+/* Footer background color in light mode */
+body.light-mode .footer {
+  background-color: var(--bg-color) !important;
+}
+
+/* Navbar brand text color in light mode */
+body.light-mode .navbar-brand {
+  color: var(--navbar-brand-color) !important;
+}
+
+/* Ensure text inside buttons is white in all modes */
+.btn-primary,
+.btn-secondary {
+  color: #fff !important;
+}
+
+/* Optional: ensure consistent hover behavior */
+.btn-primary:hover,
+.btn-secondary:hover {
+  color: #fff !important;
+  transform: scale(0.97); /* Slightly smaller */
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+/* Light mode hover: text becomes slightly darker */
+body.light-mode .btn-primary:hover,
+body.light-mode .btn-primary:focus,
+body.light-mode .btn-secondary:hover,
+body.light-mode .btn-secondary:focus {
+  color: rgba(255, 255, 255, 0.6) !important; /* original white, now 60% opacity */
+}
+
+body.light-mode {
+  --navbar-bg: #fff; /* explicit navbar bg for light mode */
+  background-color: var(--bg-color); /* white */
+  color: var(--text-color); /* dark gray/black */
+}
+
+/* Dropdown items text color and style */
+/* Light mode dropdown items */
+body.light-mode .navbar-nav .dropdown-menu .dropdown-item {
+  color: #6c757d !important; /* Bootstrap gray */
+  background-color: transparent !important;
+  opacity: 1 !important;
+  transition: color 0.3s ease;
+}
+
+.dropdown-menu[data-bs-theme="dark"] {
+  background-color: #121212 !important;
+}
+
+/* Dropdown items hover effect */
+/* Light mode */
+body.light-mode .navbar-nav .dropdown-menu .dropdown-item:hover,
+body.light-mode .navbar-nav .dropdown-menu .dropdown-item:focus {
+  color: var(--btn-secondary-bg) !important; /* gray */
+  background-color: transparent !important;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+/* When body has "dark-mode", these override the light mode variables */
+/* Dark mode */
+body.dark-mode {
+  --navbar-bg: #121212; /* dark navbar bg */
+  --bg-color: #121212;
+  --text-color: #f8f9fa;
+  --link-color: #66b2ff;
+  --btn-primary-bg: #1a73e8;
+  --btn-secondary-bg: #adb5bd;
+  --border-bottom-color: #444;
+  --navbar-brand-color: var(--text-color);
+
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* body.dark-mode .navbar-nav .dropdown-menu {
+  background-color: #121212 !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  background-image: none !important;
+} */
+
+/* Navbar background color */
+.navbar {
+  background-color: var(--navbar-bg) !important;
+}
+
+body.dark-mode .navbar-nav .dropdown-menu .dropdown-item {
+  background-color: transparent !important;
+}
+
+
+/* Dark mode dropdown items */
+body.dark-mode .navbar-nav .dropdown-menu .dropdown-item {
+  color: #ccc !important; /* lighter gray for readability on dark bg */
+  background-color: transparent !important;
+  opacity: 1 !important;
+  transition: color 0.3s ease;
+}
+
+/* Dark mode */
+body.dark-mode .navbar-nav .dropdown-menu .dropdown-item:hover,
+body.dark-mode .navbar-nav .dropdown-menu .dropdown-item:focus {
+  background-color: #222 !important; /* slightly lighter dark hover */
+  color: #fff !important;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+/* Dropdown menu background matches navbar background for both modes */
+.navbar-nav .dropdown-menu {
+  background-color: var(--navbar-bg) !important;
+  border: none !important;       /* remove border for seamless look */
+  box-shadow: none !important;   /* remove shadow to prevent lightening effect */
+  opacity: 1 !important;
+  background-image: none !important;
+}
+
+/* body.dark-mode .navbar-nav .dropdown-menu {
+  background-color: var(--navbar-bg) !important;
+  border: none; /* optionally remove border if it looks lighter
+  box-shadow: none; /* remove shadow that could lighten it
+} */
+
+body.dark-mode .navbar-nav .dropdown-menu .dropdown-item {
+  color: #ccc !important; /* lighter gray text on dark bg */
+}
+
+body.dark-mode {
+  --navbar-bg: #121212; /* dark navbar bg */
+}
+
+body.dark-mode a {
+  color: var(--link-color);
+}
+
+body.dark-mode .btn-primary {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+}
+
+/* body.light-mode .btn-primary:hover,
+body.light-mode .btn-primary:focus {
+  color: var(--link-color); /* blue text on hover */
+  /* background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+} */
+
+body.dark-mode .btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  border-color: var(--btn-secondary-bg);
+}
+
+body.light-mode .btn-secondary:hover,
+body.light-mode .btn-secondary:focus {
+  color: var(--btn-secondary-bg); /* blue text on hover */
+  background-color: var(--btn-secondary-bg);
+  border-color: var(--btn-secondary-bg);
+}
+
+body.dark-mode .border-bottom {
+  border-bottom-color: var(--border-bottom-color) !important;
+}
+
+body.dark-mode .footer {
+  background-color: var(--bg-color) !important;
+}
+
+body.dark-mode .footer .text-body-secondary{
+  color: var(--btn-secondary-bg) !important;
+}
+
+body.dark-mode .navbar-brand {
+  color: var(--navbar-brand-color) !important;
+}
+
+/* .navbar-nav .dropdown-menu {
+  background-color: var(--navbar-bg) !important;
+} */
+
+/* Override muted text in dark mode */
+body.dark-mode .text-muted {
+  color: #ccc !important; /* or any lighter shade you prefer */
+}
+
+/* Dark mode hover: text becomes slightly gray for contrast */
+body.dark-mode .btn-primary:hover,
+body.dark-mode .btn-primary:focus,
+body.dark-mode .btn-secondary:hover,
+body.dark-mode .btn-secondary:focus {
+  color: rgba(255, 255, 255, 0.6) !important; /* also white with 60% opacity */
+}
+
+/* Spacing */
+/* Padding 1rem all around (overrides other padding if any) */
+.p-3 {
+  padding: 1rem !important;
+}
+
+/* margin bottom */
+.mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+/* Border */
+.border-bottom {
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--border-bottom-color);
+}
+
+/* box sizing */
+/* Set box-sizing to border-box for all elements and pseudo elements */
+/* This includes padding and border in element's total width/height */
+*, ::after, ::before {
+  box-sizing: border-box;
+}
+
+/* Header */
+/* Block display and isolate unicode bidi text */
+header {
+  display: block;
+  unicode-bidi: isolate;
+}
+
+/* Body and font styles */
+/* Reset margin and apply Bootstrap body font styles using CSS variables */
+body {
+  margin: 0;
+  font-family: var(--bs-body-font-family);
+  font-size: var(--bs-body-font-size);
+  font-weight: var(--bs-body-font-weight);
+  line-height: var(--bs-body-line-height);
+  color: var(--bs-body-color);
+  text-align: var(--bs-body-text-align);
+  background-color: var(--bg-color);
+  -webkit-text-size-adjust: 100%; /* Prevent font scaling on iOS */
+  -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+  flex: 1; /* Allow flex-grow in flex container */
+  display: flex; /* Use flexbox layout */
+  flex-direction: column; /* Arrange children vertically */
+  height: 100%; /* Full viewport height */
+}
+
+/* html, body for full height and flex layout */
+/* Set full height and flex column to make footer sticky at bottom */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content */
+/* Allow main to grow and push footer down */
+main {
+  flex: 1;
+}
+
+/* Carousel container */
+/* Fixed height of 80% of viewport height */
+.carousel-inner {
+  height: 80vh;
+}
+
+/* Carousel images */
+/* Cover the container, maintain aspect ratio */
+.carousel-inner img {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
+/* Make dropdown menu links gray like the navbar links */
+.navbar-nav .dropdown-menu .dropdown-item {
+  color: #6c757d !important; /* same gray as btn-secondary-bg (#6c757d) */
+  background-color: transparent !important;
+  opacity: 1 !important;
+  transition: color 0.3s ease;
+  text-decoration: none !important;
+}
+
+/* Also override link visited and active states */
+/*.navbar-nav .dropdown-menu .dropdown-item:link,
+.navbar-nav .dropdown-menu .dropdown-item:visited,
+.navbar-nav .dropdown-menu .dropdown-item:active {
+  color: var(--btn-secondary-bg) !important;
+} */
+
+/* Optional: on hover, keep the same gray or slightly darker */
+.navbar-nav .dropdown-menu .dropdown-item:hover,
+.navbar-nav .dropdown-menu .dropdown-item:focus {
+  color: var(--btn-secondary-bg) !important;
+  background-color: transparent !important; /* prevent default blue highlight */
+  text-decoration: none; /* optional */
+  box-shadow: none;
+}
+
+.projects-link {
+  color: #6c757d !important; /* Bootstrap gray */
+  text-decoration: none !important;
+  transition: color 0.3s ease !important;
+}
+
+.projects-link:hover,
+.projects-link:focus {
+  color: #495057 !important; /* Slightly darker gray on hover */
+}
+
+#welcome-section {
+  background-color: var(--bg-color); /* Use background from light or dark mode */
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  padding: 3rem 2rem;
+  opacity: 0;
+  animation: fadeInBg 1.5s ease forwards;
+  /* No shadow by default */
+  box-shadow: none !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: scale(1);
+}
+
+@keyframes fadeInBg {
+  to {
+    opacity: 1;
+  }
+}
+
+body.light-mode #welcome-section:hover {
+  /* transform: scale(1.02); */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1) !important;
+  transform: scale(1.01);
+}
+
+body.dark-mode #welcome-section:hover {
+  /* transform: scale(1.02); */
+  box-shadow: 0 0 25px 5px rgba(255, 255, 255, 0.1) !important;
+  transform: scale(1.01);
+}

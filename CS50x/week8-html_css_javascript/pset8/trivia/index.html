@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+            // logic so that the buttons change colors when user clicks on them
+                // incorrect = turn red + text beneath button "Incorrect"
+                // correct   = turn green + text beneath button "Correct"
+
+            // logic so that the text field changes color when a user confirms their answer
+                // incorrect + presses confirm button = text field should turn red and text should appear beneath "Incorrect"
+                // correct + presses confirm button = text field should turn green and text should appear beneath "Correct"
+
+            document.addEventListener('DOMContentLoaded', function() {
+                let buttons = document.querySelectorAll('.m-choice');
+                buttons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        let feedback = button.nextElementSibling;
+
+                        if (button.id === 'correct') {
+                            button.style.backgroundColor = 'green';
+                            feedback.textContent = "Correct!";
+                            feedback.style.color = 'green';
+                        } else {
+                            button.style.backgroundColor = 'red';
+                            feedback.textContent = "Incorrect!";
+                            feedback.style.color = 'red';
+                        }
+                    });
+                });
+
+
+                // const
+                const checkButton = document.querySelector('.check-answer');
+                const inputField = document.querySelector('input');
+                const resultText = document.createElement('p');
+
+                checkButton.parentElement.appendChild(resultText);
+
+                checkButton.addEventListener('click', function () {
+                    // Remove previous classes first
+                    inputField.classList.remove('correct', 'incorrect');
+                    resultText.classList.remove('correct', 'incorrect');
+
+                    resultText.textContent = ''; // clear previous
+
+                    if (inputField.value.toLowerCase() === 'switzerland') {
+                        inputField.classList.add('correct');
+                        resultText.style.color = 'green';
+                        resultText.textContent = "Correct!";
+                    } else {
+                        inputField.classList.add('incorrect');
+                        resultText.style.color = 'red';
+                        resultText.textContent = "Incorrect!";
+                    }
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                 <h3>What is the approximate ratio of people to sheep in New Zealand?</h3>
+                 <button class="m-choice" id="incorrect">6 people per 1 sheep</button><p></p>
+                 <button class="m-choice" id="incorrect">3 people per 1 sheep</button><p></p>
+                 <button class="m-choice" id="incorrect">1 person per 1 sheep</button><p></p>
+                 <button class="m-choice" id="correct">1 person per 3 sheep</button><p></p>
+                 <button class="m-choice" id="incorrect">1 person per 6 sheep</button><p></p>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+                 <h3>In which country is it illegal to own only one guinea pig, as a lone guinea pig might get lonely?</h3>
+                 <input autocomplete="off" autofocus placeholder="Your Answer">
+                 <button class="check-answer">Check Answer</button>
+            </div>
+        </div>
+    </body>
+</html>

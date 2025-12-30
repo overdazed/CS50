@@ -1,0 +1,94 @@
+What are pointers? Why use them?
+
+How can we read from (and write to) files?
+
+Problem Set 4
+
+___________________________________________________________
+
+Address     |   Value
+--------------------------
+0x50000000  |     3         | int calls = 3;
+0x50000004  |  0x50000000   | int *p = &calls;
+0x50000008  |
+
+
+Key Syntax
+
+- type * is a pointer that stores the address of a type
+- *x takes a pointer x and gets the value stored at that address.
+- &x takes x and gets its address.
+
+
+Reasons to use pointers
+
+- You can pass variables to functions by reference, not just by copy.
+  The code you write is cleaner as a result.
+- You can use dynamic memory (e.g. with malloc()).
+  Your programs can now scale their usage of memory according to user behavior.
+
+
+Passing by Copy vs. Passing by Reference
+-> 1_passing.c
+
+
+
+File i/o
+Reading data from (and writing data files)
+
+Opening and Closing files
+
+Key Functions
+- fopen opens a file for future reading/writing
+- fclose closes a file.
+(Always fclose all files you fopen!) to free up memory
+
+How to write to our files
+
+// takes the name of a file & mode we are going to use to open this file (read/write)
+FILE *f = fopen("hi.txt", "r");
+
+fopen returns the contents of our hi.txt, which is close, but not quit
+it's a pointer to a file or memory
+
+fclose(f);
+closing giving the pointer to that file
+
+
+Key Functions
+- fread reads data from a file into a buffer*.
+- fwrite writes data from a buffer* to a file.
+* a buffer is a chunk of memory that can temporarily store some data from the file.
+
+
+Thought Question
+- If we want to read an entire file, why use a buffer?
+- Or, why might you not want to read the entire file into memory at once?
+
+
+Reading from a File
+
+Questions to Answer
+- From where are you reading?
+- To where are you reading?
+
+fread(To where(buffer), what size?(bytes), How many?, from where(file pointer));
+fread(buffer, 1, 4, f);
+
+Questions to Answer
+- What size is each block of data you want to read?
+- How many blocks do you want to read?
+
+Files are composed of individual blocks of data.
+What might be the chuncks of that text file?
+The smallest unit we could get is the individual character of the text.
+
+
+Practice with Reading
+- Create a program, 2_pdf.c, that opens a file given as a command-line argument.
+- Check if that file is a PDF. A PDF always begin with a four-byte sequence, corresponding to the integers:
+  - 37, 80, 68, 70
+
+fwrite(buffer, 1, 4, f);
+same ordering as fread
+we are copying from the buffer into the file

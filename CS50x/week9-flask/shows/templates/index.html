@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+    <!-- <form action="/search" method="get">
+        <input autocomplete="off" autofocus name="q" placeholder="Query" type="search">
+        <button type="submit">Search</button>
+    </form> -->
+    <input autocomplete="off" autofocus placeholder="Query" type="search">
+
+    <ul></ul>
+
+    <!-- grab from the webpages dom/DOM the tag of type input -->
+    <!-- listen to the input for any keystrokes, go ahead and call this function -->
+    <script>
+
+
+        let input = document.querySelector('input');
+        input.addEventListener('input', async function() {
+            let response = await fetch('/search?q=' + input.value);
+            // let shows = await response.text();
+            let shows = await response.json();
+            // document.querySelector('ul').innerHTML = shows;
+            let html = '';
+
+            // iterate over all of those shows
+            for (let show of shows) {
+                html += '<li>' + show.title + '</li>'
+            }
+            // to get access to that same empty ul element that we still have, change it's inner HTML
+            document.querySelector('ul').innerHTML = html;
+        });
+
+    </script>
+
+{% endblock %}

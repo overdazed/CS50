@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+
+<!-- Demonstrates onsubmit -->
+
+<html lang="en">
+    <head>
+        <script src="scripts.js"></script>
+        <title>hello</title>
+    </head>
+    <body>
+        <!-- Don't submit to the server, greet the user by calling function called greet(), then return false -->
+        <form onsubmit="greet(); return false;">
+            <input autocomplete="off" autofocus id="name" placeholder="Name" type="text">
+            <input type="submit">
+        </form>
+    </body>
+</html>

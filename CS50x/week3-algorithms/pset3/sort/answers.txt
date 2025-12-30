@@ -1,0 +1,11 @@
+sort1 uses: Bubble sort
+
+How do you know?: 4.8s in worst case, 0.3s in best case, 6.4s at random case
+
+sort2 uses: Merge sort
+
+How do you know?: 0.29s in worst case, 0.32s in best case, 0.28s at random case
+
+sort3 uses: Selection Sort
+
+How do you know?: 2.8s in best case, 2.5s in worst case, 2.8s at random case

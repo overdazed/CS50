@@ -1,0 +1,227 @@
+Agenda:
+- Data Structures and Trade Offs
+- Linked Lists
+    - Review
+    - Exercise
+- Hash Tables
+    - Review
+    - Hash Function Example
+- Inheritance
+
+
+Different operations you can do with Data Structures:
+- Deletion
+- Insertion
+- Search
+
+
+Nodes:
+What is a Node?
+
+// tells c that we create a custom structure and call it a node
+typedef struct node
+{
+    // define what is contained in the data structure
+
+    // 1. a box that represents a string called phrase
+    string phrase;
+
+    // 2. pointer to the next node
+    struct node *next; // pointer address
+} node;
+
+// Create a linked list
+
+// define our list as a pointer to a node
+// because out list is a chain of nodes, that are all linked with each other
+// at the moment it is empty
+node *list = NULL;
+
+list
+ |
+ v
+
+// create our very first node for the linked list
+// changed variable name to n to represent a new node
+// allocate memory in our computer to create this node
+// We want exacty just enough space to allocate one node struct
+node *n = malloc(sizeof(node));
+
+n ---> --------
+       |      |
+       --------
+       |      |
+       --------
+
+// call the phrase attribute of n, set it equal to "Hi!"
+n->phrase = "Hi!";
+
+n ---> --------
+       | "Hi!"|
+       --------
+       |      |
+       --------
+
+// make sure something is set for next
+n->next = NULL;
+
+n ---> --------
+       | "Hi!"|
+       --------
+       | NULL |
+       --------
+
+// point our list towards n
+list = n;
+
+list ---> --------
+     n    | "Hi!"|
+          --------
+          | NULL |
+          --------
+
+
+INSERTING NODES
+
+// create another node
+n = malloc(sizeof(node));
+
+// n now pointing to new struct
+
+n ---> --------
+       |      |
+       --------
+       |      |
+       --------
+
+// fill in the phrase box
+n->phrase = "Hey!";
+
+n ---> --------
+       |"Hey!"|
+       --------
+       |      |
+       --------
+
+// for next you point to list instead of NULL
+// We are creating a linked list
+n->next = list;
+
+        --------
+n ----->|"Hey!"|
+        --------
+        |      |----
+        --------   |
+                   |
+                   |
+list -> --------   |
+        | "Hi!"|<---
+        --------
+        | NULL |
+        --------
+
+// Go back and update list to be n
+list = n;
+        --------
+n ----->|"Hey!"|
+        --------
+        |      |----
+        --------   |
+                   |
+                   |
+        --------   |
+        | "Hi!"|<---
+        --------
+        | NULL |
+        --------
+
+// free list, clean up
+// deallocate, remove all the memory, that you allocated before ending the program
+free(list);
+
+// you only free the first node
+        --------
+list--->|"Hey!"|
+        --------
+        |      |----
+        --------   |
+                   |
+                   |
+        --------   |
+        | "Hi!"|<---
+        --------
+        | NULL |
+        --------
+
+// create temporary pointer
+node *ptr = list->next;
+
+        --------
+list--->|"Hey!"|
+        --------
+        |      |---- ptr
+        --------   |
+                   |
+                   |
+        --------   |
+        | "Hi!"|<---
+        --------
+        | NULL |
+        --------
+
+list = ptr;
+
+ptr = list->next;
+
+
+list-------
+          |
+          |        ptr
+          |         |
+          |         |
+          v         |
+        --------    |
+        | "Hi!"| <---
+        --------
+        | NULL |
+        --------
+
+free(list);
+list-------
+          |
+          |
+          |
+          |
+          v
+      *nothing*
+
+list = ptr;
+
+
+
+Inserting and Unloading a Linked List
+
+Download and open list.c at cs50.ly/supersection1.
+
+1. TODO: implement code to add a node to the linked list.
+Ensure that list always points to the head of the linked list.
+Also ensure your new node contains a phrase.
+2. TODO: implement unload such that all nodes in the linked
+list are free'd when the function is called. Return true when
+successful.
+
+
+Download and open table.c at cs50.ly/supersection2
+TODO: complete hash to return a number, 0-25, depending on
+the first character in the word.
+
+We will walk through it together!
+
+
+A good hash function...
+Always gives you the same value for the same input
+Produces an even distribution across buckets
+Uses all buckets
+
+
+Inheritance
